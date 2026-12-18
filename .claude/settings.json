@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv sync:*)",
+      "Bash(uv run pytest:*)",
+      "Bash(uv run mypy:*)",
+      "Bash(uv run flake8:*)",
+      "Bash(uv run --with markdown python /mnt/project-files/prs/tools/record_to_html.py:*)",
+      "Bash(uv run --with playwright python /mnt/project-files/principles/design-doc-templates/tools/design_doc_build.py:*)",
+      "Bash(npm ci:*)",
+      "Bash(npm run build:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git fetch:*)"
+    ]
+  },
+  "outputStyle": "terse"
+}

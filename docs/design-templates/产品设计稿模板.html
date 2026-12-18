@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品设计稿模板</title>
+<meta name="description" content="产品 UI 设计稿标准模板：按一条主线走，有改前就左右对照">
+<style>
+:root{
+  --bg:#f6f7f5; --paper:#ffffff; --ink:#1b2422; --ink-2:#4a5653; --ink-3:#7c8784;
+  --line:#e2e6e4; --brand:#0f3b33; --accent:#1f6f5c; --accent-soft:#e6f2ef;
+  --new:#16a34a; --new-soft:#dcfce7; --chg:#d97706; --chg-soft:#fef3c7;
+  --gone:#dc2626; --gone-soft:#fee2e2; --warn:#b45309;
+  --ok:#15803d; --bad:#b91c1c; --pend:#1d4ed8;
+  --radius:10px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111615; --paper:#1a201f; --ink:#e7ecea; --ink-2:#b4bfbc; --ink-3:#85918e;
+    --line:#2c3533; --brand:#0b2b25; --accent:#5cc2a6; --accent-soft:#183a32;
+    --new-soft:#123d22; --chg-soft:#3d2c0c; --gone-soft:#3f1515;
+    --ok:#4ade80; --bad:#f87171; --pend:#93c5fd; --warn:#fbbf24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111615; --paper:#1a201f; --ink:#e7ecea; --ink-2:#b4bfbc; --ink-3:#85918e;
+  --line:#2c3533; --brand:#0b2b25; --accent:#5cc2a6; --accent-soft:#183a32;
+  --new-soft:#123d22; --chg-soft:#3d2c0c; --gone-soft:#3f1515;
+  --ok:#4ade80; --bad:#f87171; --pend:#93c5fd; --warn:#fbbf24;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+h1,h2,h3{line-height:1.35;margin:0}
+h1{font-size:26px} h2{font-size:20px} h3{font-size:16px}
+p{margin:.4em 0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.muted{color:var(--ink-3)} .small{font-size:13px}
+/* 文档头 */
+.doc-head{background:var(--brand);color:#fff;padding:28px 0 22px}
+.doc-head .kind{font-size:12px;letter-spacing:.12em;opacity:.75}
+.doc-head .meta{font-size:13px;opacity:.8;margin-top:6px}
+.doc-head .meta span+span::before{content:" · "}
+/* 第一屏：结论 + 待定 */
+.first{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:20px 0}
+@media (max-width:820px){.first{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card h3{margin-bottom:6px}
+.tldr li{margin:2px 0}
+.decide table{width:100%}
+.label{display:inline-block;font-size:12px;padding:0 7px;border-radius:999px;line-height:20px;white-space:nowrap}
+.l-new{background:var(--new-soft);color:var(--new)} .l-chg{background:var(--chg-soft);color:var(--chg)}
+.l-gone{background:var(--gone-soft);color:var(--gone)} .l-same{background:var(--line);color:var(--ink-2)}
+.l-yue{background:var(--chg-soft);color:var(--warn)} .l-done{background:var(--accent-soft);color:var(--accent)}
+/* 表格 */
+table{border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink-2);font-size:13px;white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+/* 章节 */
+section.sec{margin:28px 0}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sec-head .lv{font:600 12px/1 var(--mono);color:#fff;background:var(--accent);padding:5px 7px;border-radius:5px}
+.lead{font-size:15px;color:var(--ink);margin:0 0 10px}
+/* 图 */
+.fig{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;overflow-x:auto;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig-cap{font-size:13px;color:var(--ink-3);margin:6px 2px 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:2px solid}
+.lg-new{background:#dcfce7;border-color:#16a34a!important} .lg-chg{background:#fef3c7;border-color:#d97706!important}
+.lg-same{background:#f8fafc;border-color:#cbd5e1!important} .lg-gone{background:#fee2e2;border-color:#dc2626!important;border-style:dashed!important}
+.lg-ext{background:#f1f5f9;border-color:#94a3b8!important} .lg-person{background:#0f3b33;border-color:#0f3b33!important}
+/* 模板说明 */
+.howto{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:12px 16px;margin:18px 0;font-size:14px}
+.howto summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.howto ol,.howto ul{margin:6px 0 2px;padding-left:20px}
+details>summary{cursor:pointer}
+.foot{border-top:1px solid var(--line);margin-top:36px;padding:14px 0 40px;font-size:13px;color:var(--ink-3)}
+/* 例子：输入 → 输出 */
+.io{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:8px 0}
+.io .arrow{align-self:center;color:var(--ink-3);font-size:20px}
+@media (max-width:640px){.io{grid-template-columns:1fr}.io .arrow{transform:rotate(90deg);justify-self:center}}
+
+/* ====== 产品界面线框 ====== */
+.screen{background:#fff;color:#1b2422;border:1px solid #d5dbd9;border-radius:8px;overflow:hidden;font-size:13px;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.screen .bar{background:#0f2a25;color:#fff;padding:8px 14px;font-weight:600;font-size:13px;display:flex;justify-content:space-between}
+.screen .bar small{font-weight:400;opacity:.7}
+.screen .nav{display:flex;gap:18px;padding:6px 14px;border-bottom:1px solid #e5e9e7;color:#4a5653}
+.screen .nav b{color:#0f3b33;border-bottom:2px solid #0f3b33;padding-bottom:4px}
+.screen .head{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #e5e9e7;flex-wrap:wrap;gap:6px}
+.btn{display:inline-block;border:1px solid #c9d2cf;border-radius:6px;padding:2px 10px;background:#fff;font-size:12px;color:#1b2422;white-space:nowrap}
+.btn.pri{background:#0f3b33;color:#fff;border-color:#0f3b33}
+.arms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px}
+.arm{border:1px solid #dfe5e3;border-radius:7px;padding:7px 9px;background:#fbfcfc}
+.arm.on{border:2px solid #1f6f5c;background:#fff}
+.arm .t{font-weight:600}
+.ok{color:#15803d;font-weight:600} .bad{color:#b91c1c;font-weight:600} .pend{color:#1d4ed8;font-weight:600}
+.tabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid #e5e9e7}
+.tabs span{padding:6px 12px;color:#4a5653}
+.tabs span.on{color:#0f3b33;font-weight:600;border-bottom:2px solid #0f3b33}
+.dim{display:grid;grid-template-columns:92px 74px 1fr 18px;gap:8px;padding:8px 14px;border-bottom:1px solid #eef1f0;align-items:start}
+.dim .k{color:#4a5653}
+.ref{color:#1f6f5c;font-size:12px;border-bottom:1px dotted #1f6f5c;white-space:nowrap}
+.inf{font-size:11px;background:#eef2ff;color:#3730a3;border-radius:4px;padding:0 5px;margin-left:4px}
+.fill{display:inline-block;border:1px dashed #1f6f5c;color:#1f6f5c;border-radius:5px;padding:0 8px;font-size:12px;margin-left:4px}
+.expand{background:#f6faf8;padding:8px 14px 10px 114px;border-bottom:1px solid #eef1f0;font-size:12px;color:#4a5653}
+.expand mark{background:#fff3b0;color:#1b2422;padding:0 2px}
+.chip{display:inline-block;font-size:11px;border:1px solid #c9d2cf;border-radius:4px;padding:0 5px;color:#4a5653;background:#fff}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e11d48;color:#fff;font:700 11px/1 sans-serif;vertical-align:middle;margin:0 3px;flex:none}
+.modal{border:1px solid #d5dbd9;border-radius:10px;background:#fff;color:#1b2422;padding:12px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.radio{display:inline-block;border:1px solid #c9d2cf;border-radius:999px;padding:1px 10px;margin:2px 4px 2px 0;font-size:12px}
+.radio.on{border-color:#0f3b33;background:#0f3b33;color:#fff}
+.input{border:1px solid #c9d2cf;border-radius:6px;padding:5px 8px;color:#7c8784;margin:4px 0}
+.tabs span .mk,.tabs .mk{padding:0}
+@media (max-width:640px){.fig svg{max-width:none;min-width:600px}}
+.tabs span.mk{padding:0;color:#fff;border:0;font-weight:700}
+
+</style>
+</head>
+<body>
+<style>
+.journey{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px;font-size:14px}
+.journey a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 12px;text-decoration:none}
+.journey i{color:var(--ink-3);font-style:normal;align-self:center}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:18px 0}
+.step .no{font:700 13px/1 var(--mono);color:#fff;background:var(--accent);border-radius:999px;padding:5px 10px;display:inline-block;margin-right:8px}
+.step h2{display:inline;font-size:18px}
+.step .lead{margin:8px 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.solo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:start}
+.side h4{margin:0 0 6px;font-size:13px;color:var(--ink-2)}
+.side img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.chg{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.chg li{display:flex;gap:6px;align-items:flex-start;margin:4px 0}
+@media (max-width:820px){.pair,.solo{grid-template-columns:1fr}}
+</style><header class="doc-head"><div class="wrap">
+<div class="kind">产品 UI 设计稿</div><h1>报表页：导出改成后台任务</h1><div class="meta"><span>王语嫣（产品设计）</span><span>2026-12-01</span><span>依据：技术稿 design.html</span><span>状态：待 Yue 定 1 件事</span></div>
+</div></header><main class="wrap">
+<details class="howto"><summary>模板说明：产品 UI 设计稿怎么写</summary>
+<ol>
+<li><b>第一屏</b>：结论最多 4 条，要定的事每条写默认。读者只看这一屏就能决定下一步。</li>
+<li><b>按用户的一条主线往下走</b>：先一排步骤，再每一步一块。每块标题就是这一步的结论，下面一句话说为什么。</li>
+<li><b>有改前就对照</b>：改已有页面时，左边改前（真截图），右边改后，同一页面、同一数据。新页面没有改前，就只画改后。</li>
+<li><b>改后图上用红色圆号标改动</b>，图下逐条一句话说改了什么。改前图不标号。</li>
+<li>界面照产品终稿的样子画，用真实的数据和文案，界面上不放解释性的旁白。</li>
+<li><b>主线之后只放三样</b>：删掉的东西、「同一件事只说一次」、各种状态怎么显示（空、失败、老数据）。</li>
+</ol>
+<p style="margin:10px 0 2px;font-weight:600">行文规则（参见 <code>.claude/output-styles/terse.md</code>）</p>
+<ul>
+<li>每节第一句就是结论，支撑要点紧跟其后，细节放最后。</li>
+<li>动词承重：不写「进行 X」「实现了 X」，直接用动词。</li>
+<li>删话题壳：不写「对于……来说」「从……的角度看」。</li>
+<li>有数字就用数字，不写「显著提升」「大幅改善」。</li>
+<li>不预告枚举：不写「有三个要点：第一……」，直接列。</li>
+<li>删强调词：「正是」「恰恰」「尤其」多数时候多余。</li>
+</ul></details>
+<div class="first"><div class="card"><h3>结论</h3><ul class="tldr">
+<li><b>点「导出」不再等，按钮旁写「生成中」。</b>生成完在通知区出一条，点开下载。</li>
+<li>导出记录收进「⋯」里的「导出记录」，列最近 7 天的文件。</li>
+<li>失败的导出写原因，给「重试」。</li>
+</ul></div><div class="card decide"><h3>要 Yue 定的</h3><table>
+<tr><th>要定的事</th><th>默认</th></tr>
+<tr><td>导出记录放「⋯」还是单独一个页签</td><td>放「⋯」，用的人少</td></tr>
+</table></div></div>
+<h2 style="margin-top:26px">一条主线</h2>
+<div class="journey"><a href="#s1">① 点导出</a><i>→</i><a href="#s2">② 收到通知并下载</a><i>·</i><a href="#s3">失败时</a></div>
+<div class="step" id="s1"><span class="no">①</span><h2>点「导出」立刻能接着干活</h2><p class="lead">12 万行的报表以前要等 40 秒，常常超时；现在按钮旁只写「生成中」。</p>
+<div class="pair"><div class="side"><h4>改前（示意）</h4><div class="screen"><div class="bar">skiff <small>林同学 · 运营</small></div>
+<div class="nav"><b>报表</b><span>订单</span><span>客户</span><span>设置</span></div>
+<div class="head"><span><b>11 月订单</b> <span style="color:#4a5653">· 12.3 万行</span></span><span><span class="btn">筛选</span> <span class="btn pri">导出中…</span></span></div>
+<div style="padding:14px;color:#b91c1c;font-size:12px">页面转圈 40 秒，超过 30 秒报「请求超时」</div></div></div>
+<div class="side"><h4>改后</h4><div class="screen"><div class="bar">skiff <small>林同学 · 运营</small></div>
+<div class="nav"><b>报表</b><span>订单</span><span>客户</span><span>设置</span></div>
+<div class="head"><span><b>11 月订单</b> <span style="color:#4a5653">· 12.3 万行</span></span><span><span class="btn">筛选</span> <span class="btn pri">导出</span><span class="mk">1</span> <span style="color:#4a5653;font-size:12px">生成中</span><span class="mk">2</span></span></div>
+<div style="padding:14px;color:#4a5653">表格照常可以翻页、筛选。</div></div></div></div>
+<ul class="chg"><li><span class="mk">1</span>按钮点完马上恢复，可以再导一份别的。</li><li><span class="mk">2</span>按钮旁写「生成中」，排队时写「排队中」。</li></ul></div>
+<div class="step" id="s2"><span class="no">②</span><h2>生成完在通知区出一条，点开就下载</h2><p class="lead">不弹窗、不出声，通知区一行。</p>
+<div class="solo"><div><ul class="small"><li>通知写报表名和行数，点「下载」直接下载。</li></ul><p class="small muted">新增，没有改前。</p></div><div class="side"><div class="screen"><div class="bar">skiff <small>林同学 · 运营</small></div>
+<div class="nav"><b>报表</b><span>订单</span><span>客户</span><span>设置</span></div>
+<div class="dim"><span class="k">通知</span><span class="ok">已生成</span><span>11 月订单 · 12.3 万行 <span class="ref">下载 ›</span><span class="mk">1</span></span><span></span></div></div></div></div>
+<ul class="chg"><li><span class="mk">1</span>链接 7 天内有效，过期后写「已过期」。</li></ul></div>
+<div class="step" id="s3"><span class="no">失败时</span><h2>失败写原因，给「重试」</h2><p class="lead">任务不会一直停在「生成中」。</p>
+<div class="solo"><div><p class="small muted">新增，没有改前。</p></div><div class="side"><div class="screen">
+<div class="dim"><span class="k">通知</span><span class="bad">失败</span><span>11 月订单：服务重启中断 <span class="fill">重试</span></span><span></span></div></div></div></div></div>
+<div class="card"><h3>删掉的东西</h3><p>导出时的整页遮罩和「请勿关闭页面」提示。</p></div>
+<div class="first"><div class="card"><h3>同一件事只说一次</h3><table>
+<tr><th>信息</th><th>只放在</th></tr>
+<tr><td>正在生成</td><td>按钮旁一行字</td></tr>
+<tr><td>生成好了、下载</td><td>通知区</td></tr>
+<tr><td>历史文件</td><td>「⋯」里的导出记录</td></tr>
+</table></div><div class="card"><h3>各种状态怎么显示</h3><table>
+<tr><th>情况</th><th>页面怎么显示</th></tr>
+<tr><td>排队中</td><td>按钮旁写「排队中」</td></tr>
+<tr><td>生成中</td><td>按钮旁写「生成中」</td></tr>
+<tr><td>失败</td><td>通知写原因，给「重试」</td></tr>
+<tr><td>链接过期</td><td>导出记录里写「已过期」，给「重新导出」</td></tr>
+</table></div></div>
+<div class="foot">示例内容是虚构的，只用来演示模板的写法；第 ① 步改前是示意，实际稿件用真截图。</div>
+</main>
+</body>
+</html>
